@@ -779,6 +779,10 @@
       "desc": "Зсуває «Смарт» до «Економії»: 300 — на 30 % решти шляху від вивченого до «Економії», 600 — на 60 %. Приблизно з 400 «Смарт» у звичайному користуванні поводиться майже як «Економія». У важкій роботі та іграх зсув удвічі менший.\n\n🔋 Автономність: 300–400\n⚡ Продуктивність: 0\n✋ Не впевнені: 0",
       "name": "Зміщення батареї Smart"
     },
+    "smart_game_hint": {
+      "desc": "When the foreground package is positively identified as a game, Smart enters GAMING at once instead of waiting for a GPU threshold and confirmation streak. Leaving the game still uses the normal dwell and hysteresis. Battery-profile game suppression and thermal limits remain in force.",
+      "name": "Відомі ігри одразу входять в ігровий режим"
+    },
     "smart_lab": {
       "desc": "«Смарт» сам пробує більше налаштувань — по одному, поруч із найкращим на сьогодні — і лишає налаштування, лише якщо воно виміряне дешевшим без зайвих ривків, без більшого часу біля стелі та без швидшого нагрівання. Лише профіль «Смарт».\n\n🔋 Автономність: Увімк\n⚡ Продуктивність: Увімк (налаштування, що погіршує, не зберігається)\n✋ Не впевнені: Увімк",
       "descOpt": {

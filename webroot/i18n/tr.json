@@ -779,6 +779,10 @@
       "desc": "Smart'ı Pil'e doğru iter: 300, öğrendiği ayardan Pil'e kalan yolun %30'u kadar, 600 %60'ı kadar kaydırır. Yaklaşık 400'den itibaren Smart günlük kullanımda neredeyse Pil gibi davranır. Ağır iş ve oyunlarda yarıya iner.\n\n🔋 Pil ömrü: 300–400\n⚡ Performans: 0\n✋ Emin değilseniz: 0",
       "name": "Smart pil eğilimi"
     },
+    "smart_game_hint": {
+      "desc": "When the foreground package is positively identified as a game, Smart enters GAMING at once instead of waiting for a GPU threshold and confirmation streak. Leaving the game still uses the normal dwell and hysteresis. Battery-profile game suppression and thermal limits remain in force.",
+      "name": "Bilinen oyunlar hemen oyun moduna geçer"
+    },
     "smart_lab": {
       "desc": "Smart kendi başına daha fazla ayarı, şimdiye kadarki en iyisinin yanında birer birer dener ve bir ayarı yalnızca daha fazla takılma, tavanda daha fazla süre ya da daha hızlı ısınma olmadan daha ucuz ölçüldüyse tutar. Yalnızca Smart profili.\n\n🔋 Pil ömrü: Açık\n⚡ Performans: Açık (işleri kötüleştiren ayar tutulmaz)\n✋ Emin değilseniz: Açık",
       "descOpt": {

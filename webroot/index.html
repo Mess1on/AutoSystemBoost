@@ -11551,6 +11551,8 @@ const CFG_ITEMS = [
     desc:'Switches to the Battery profile when the charge gets low and back to your profile after charging.\n\n🔋 Battery life: On\n⚡ Performance: Off\n✋ Not sure: On' },
   { key:'smart_battery_bias', type:'range', def:'0', min:0, max:600, step:50, name:'Smart Battery Bias',
     desc:'Nudges Smart toward Battery: 300 moves it 30 % of the remaining way from what it learned to Battery, 600 moves it 60 %. From about 400 Smart behaves almost like Battery in ordinary use. Halved during heavy work and games.\n\n🔋 Battery life: 300-400\n⚡ Performance: 0\n✋ Not sure: 0' },
+  { key:'smart_game_hint', type:'bool', def:'1', stock:'1', name:'Known Games Enter Game Mode Immediately',
+    desc:'When the foreground package is positively identified as a game, Smart enters GAMING at once instead of waiting for a GPU threshold and confirmation streak. Leaving the game still uses the normal dwell and hysteresis. Battery-profile game suppression and thermal limits remain in force.\n\n⚡ Performance: On\n🔋 Battery life: Off in games\n✋ Not sure: On' },
   { key:'heavy_prime_escape', type:'bool', def:'1', stock:'1', name:'Prime Core Lift',
     desc:'Smart only. When work keeps the prime cores at their ceiling on a cool phone, ASB lifts that ceiling briefly, never above Balanced, and then rests.\n\n🔋 Battery life: Off\n⚡ Performance: On\n✋ Not sure: On' },
   { key:'prime_escape_burst_s', type:'range', def:'20', stock:'20', min:5, max:60, step:5, name:'Prime Lift Length',
@@ -11804,7 +11806,7 @@ const CFG_CAT = {
   dsp_loudness:'audio', dsp_bass:'audio', dsp_voice:'audio', dsp_width:'audio', dsp_clarity:'audio', dsp_rumble:'audio', dsp_compressor:'audio', dsp_headroom:'audio', dsp_outputs:'audio', dsp_true_peak:'audio', dsp_lookahead:'audio', dsp_dc_protect:'audio', audio_remove_volume_limit:'audio', audio_resampler:'audio', media_vol_steps:'audio', bt_absvol_mode:'audio', bt_link_stability:'audio', bt_ldac_quality:'audio', bt_ldac_rate:'audio',
   CAMERA_LEVEL:'camera', CAMERA_LOWLIGHT:'camera', CAMERA_PORTRAIT:'camera', CAMERA_CONTRAST:'camera', CAMERA_GRAIN:'camera', CAMERA_PREVIEW_TNR:'camera', CAMERA_AGGRESSIVE:'camera', CAMERA_AGGRESSIVE_INJECT:'camera',
   cool_gaming:'battery',
-  smart_battery_bias:'battery', charge_aware_enable:'battery', night_charge_enable:'battery', night_charge_start:'battery', night_charge_end:'battery', auto_battery_enable:'battery', sustained_temp_enter:'battery',
+  smart_battery_bias:'battery', smart_game_hint:'battery', charge_aware_enable:'battery', night_charge_enable:'battery', night_charge_start:'battery', night_charge_end:'battery', auto_battery_enable:'battery', sustained_temp_enter:'battery',
   BG_TRIM_LEVEL:'battery', gms_trim:'battery', gms_freeze:'battery',
   UX_MANAGE_OEM_TOGGLES:'system', UX_MANAGE_TIMEOUTS:'iface', anim_speed:'iface', UX_ANIM_FORCE_RESTART:'iface',
   camera_hold_enable:'camera',
@@ -11894,7 +11896,7 @@ const CFG_GROUP_OF = {
   bt_absvol_mode:'audio', bt_link_stability:'audio', bt_ldac_quality:'audio', bt_ldac_rate:'audio',
   CAMERA_LEVEL:'camera', CAMERA_GRAIN:'camera', CAMERA_CONTRAST:'camera', CAMERA_PREVIEW_TNR:'camera',
   CAMERA_PORTRAIT:'camera', CAMERA_LOWLIGHT:'camera', CAMERA_AGGRESSIVE:'camera', CAMERA_AGGRESSIVE_INJECT:'camera',
-  smart_battery_bias:'battery', charge_aware_enable:'battery', night_charge_enable:'battery', night_charge_start:'battery', night_charge_end:'battery', auto_battery_enable:'battery', sustained_temp_enter:'battery', perf_ceiling_pct:'battery', cpu_vendor_unlock:'battery', 
+  smart_battery_bias:'battery', smart_game_hint:'battery', charge_aware_enable:'battery', night_charge_enable:'battery', night_charge_start:'battery', night_charge_end:'battery', auto_battery_enable:'battery', sustained_temp_enter:'battery', perf_ceiling_pct:'battery', cpu_vendor_unlock:'battery',
   BG_TRIM_LEVEL:'battery', gms_trim:'battery', gms_freeze:'battery', cool_gaming:'battery',
   UX_MANAGE_OEM_TOGGLES:'ui', UX_MANAGE_TIMEOUTS:'iface', anim_speed:'iface', UX_ANIM_FORCE_RESTART:'iface',
   net_congestion:'net', net_qdisc:'net', net_route_tune:'net', net_mtu_probing:'net',
@@ -11926,7 +11928,7 @@ const CFG_GROUP_SECTIONS = {
   battery: [
     { id:'smart', icon:'smart', titleKey:'cfg_battery_section_smart',
       title:'Smart & Auto Profile',
-      keys:['auto_battery_enable','smart_battery_bias','heavy_prime_escape','prime_escape_burst_s','prime_escape_rest_s','smart_media_guard','smart_lab','smart_lab_mem','profile_class_auto','smart_records_balanced'] },
+      keys:['auto_battery_enable','smart_battery_bias','smart_game_hint','heavy_prime_escape','prime_escape_burst_s','prime_escape_rest_s','smart_media_guard','smart_lab','smart_lab_mem','profile_class_auto','smart_records_balanced'] },
     { id:'charging', icon:'charge_aware', titleKey:'cfg_battery_section_charging',
       title:'Charging',
       keys:['charge_aware_enable','night_charge_enable','night_charge_start','night_charge_end'] },
@@ -13144,7 +13146,7 @@ const CFG_SECTION_CONSOLES = {
     ['con_grp_bt_codec', 'Codec quality', ['bt_ldac_quality', 'bt_ldac_rate']]
   ],
   'battery/smart': [
-    ['con_grp_smart_profile', 'Smart profile', ['auto_battery_enable', 'smart_battery_bias', 'profile_class_auto', 'smart_media_guard']],
+    ['con_grp_smart_profile', 'Smart profile', ['auto_battery_enable', 'smart_battery_bias', 'smart_game_hint', 'profile_class_auto', 'smart_media_guard']],
     ['con_grp_smart_learn', 'Learning on the phone', ['smart_lab', 'smart_lab_mem', 'smart_records_balanced']],
     ['con_grp_prime_burst', 'Prime core bursts', ['heavy_prime_escape', 'prime_escape_burst_s', 'prime_escape_rest_s']]
   ],
@@ -14688,7 +14690,7 @@ const CFG_ICONS = {
   feel_pointer_speed:'pointer_speed', feel_gesture_mistouch:'gesture_mistouch', feel_game_memc:'game_memc', feel_dc_dimming:'dc_dimming',
   net_congestion:'congestion', net_congestion_wifi:'wifi_congestion', net_congestion_mobile:'mobile_congestion', net_qdisc:'qdisc', net_qdisc_wifi:'wifi_queue', net_qdisc_mobile:'mobile_queue',
   net_rps:'rps', net_txqueue:'txqueue', net_route_tune:'route', net_mtu_probing:'mtu_probe', wifi_country:'globe_pin', wifi_scan_throttle:'radar', radio_policy_enable:'cellular_controls',
-  auto_battery_enable:'battery_auto', smart_battery_bias:'battery_bias', smart_media_guard:'media_guard', smart_lab:'smart', smart_lab_mem:'membus_cap', profile_class_auto:'kind_profile', smart_records_balanced:'balance_spark', ltpo_peak_force:'refresh_peak', charge_aware_enable:'charge_aware', night_charge_enable:'night_charge', night_charge_start:'night_charge_start', night_charge_end:'night_charge_end', doze_level:'doze', doze_trim_whitelist:'whitelist',
+  auto_battery_enable:'battery_auto', smart_battery_bias:'battery_bias', smart_game_hint:'game_hint', smart_media_guard:'media_guard', smart_lab:'smart', smart_lab_mem:'membus_cap', profile_class_auto:'kind_profile', smart_records_balanced:'balance_spark', ltpo_peak_force:'refresh_peak', charge_aware_enable:'charge_aware', night_charge_enable:'night_charge', night_charge_start:'night_charge_start', night_charge_end:'night_charge_end', doze_level:'doze', doze_trim_whitelist:'whitelist',
   wakelock_action:'wakelock', gnss_trim:'satellite', night_modem_idle:'radio_moon', net_screen_off_lte:'lte_screenoff', net_lte_light:'lte_light', night_quiet_enable:'quiet_moon', sustained_temp_mode:'thermal_mode', sustained_temp_enter:'thermal_point',
   perf_ceiling_pct:'perf_cap', cpu_vendor_unlock:'cpu_unlock', cool_gaming:'cool_game', bat_suppress_gaming:'game_battery', BG_TRIM_LEVEL:'cleaner', gms_trim:'service_trim', gms_freeze:'service_freeze',
   UX_MANAGE_OEM_TOGGLES:'oem_switches', athena_service:'athena', phantom_procs:'phantom', haptic_strength:'haptic_power', haptic_touch_strength:'haptic_touch', log_level:'log_detail', lsposed_verbose:'log_hook', ltpo_force:'ltpo', ltpo_idle_speed:'ltpo_idle_speed', ltpo_video:'ltpo_video', mmfeed_off:'mmfeed',
@@ -15511,7 +15513,7 @@ const APPLY_MODE = {
   net_congestion:APPLY_LIVE, net_congestion_wifi:APPLY_LIVE, net_congestion_mobile:APPLY_LIVE,
   net_qdisc:APPLY_LIVE, net_qdisc_wifi:APPLY_LIVE, net_qdisc_mobile:APPLY_LIVE,
   net_route_tune:APPLY_LIVE, net_mtu_probing:APPLY_LIVE, wifi_country:APPLY_LIVE, net_wifi_leave:APPLY_LIVE, wifi_scan_throttle:APPLY_LIVE, radio_policy_enable:APPLY_LIVE, log_level:APPLY_LIVE,
-  smart_battery_bias:APPLY_LIVE, smart_media_guard:APPLY_LIVE, auto_battery_enable:APPLY_LIVE,
+  smart_battery_bias:APPLY_LIVE, smart_game_hint:APPLY_LIVE, smart_media_guard:APPLY_LIVE, auto_battery_enable:APPLY_LIVE,
   heavy_prime_escape:APPLY_LIVE, prime_escape_burst_s:APPLY_LIVE, prime_escape_rest_s:APPLY_LIVE,
   wakelock_fitness:APPLY_LIVE, ltpo_video:APPLY_LIVE, ltpo_peak_force:APPLY_LIVE, ltpo_idle_speed:APPLY_LIVE,
   smart_lab:APPLY_LIVE, smart_lab_mem:APPLY_LIVE, profile_class_auto:APPLY_LIVE, smart_records_balanced:APPLY_LIVE,
@@ -16695,7 +16697,7 @@ async function cfgSet(key, val, ctl) {
     var DISPLAY_UI_KEYS = ['ui_recents_memory','ui_recents_corner_radius','ui_smooth_corners','ui_nav_handle_autohide',
       'feel_pointer_speed','feel_gesture_mistouch','feel_game_memc','feel_dc_dimming'];
     var GMS_KEYS = ['gms_trim'];
-    var GOV_KEYS = ['auto_battery_enable','smart_battery_bias','charge_aware_enable',
+    var GOV_KEYS = ['auto_battery_enable','smart_battery_bias','smart_game_hint','charge_aware_enable',
                     'cool_gaming','bat_suppress_gaming','night_quiet_enable','night_modem_idle',
                     'sustained_temp_mode','BG_TRIM_LEVEL','UX_MANAGE_OEM_TOGGLES',
                     'UX_MANAGE_TIMEOUTS',

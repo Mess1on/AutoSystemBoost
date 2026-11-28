@@ -779,6 +779,10 @@
       "desc": "Mendorong Smart ke arah Baterai: 300 menggesernya 30 % dari sisa jarak antara yang dipelajari dan Baterai, 600 menggeser 60 %. Mulai sekitar 400, Smart berperilaku hampir seperti Baterai dalam pemakaian biasa. Dibagi dua saat kerja berat dan game.\n\n🔋 Daya tahan baterai: 300–400\n⚡ Performa: 0\n✋ Jika ragu: 0",
       "name": "Bias baterai Smart"
     },
+    "smart_game_hint": {
+      "desc": "When the foreground package is positively identified as a game, Smart enters GAMING at once instead of waiting for a GPU threshold and confirmation streak. Leaving the game still uses the normal dwell and hysteresis. Battery-profile game suppression and thermal limits remain in force.",
+      "name": "Game yang dikenal masuk mode game seketika"
+    },
     "smart_lab": {
       "desc": "Smart menguji sendiri lebih banyak pengaturan, satu per satu di samping yang terbaik sejauh ini, dan hanya menyimpan pengaturan yang terukur lebih hemat tanpa lebih banyak frame tersendat, lebih lama di batas atas, atau pemanasan lebih cepat. Hanya profil Smart.\n\n🔋 Daya tahan baterai: Aktif\n⚡ Performa: Aktif (pengaturan yang memperburuk tidak disimpan)\n✋ Jika ragu: Aktif",
       "descOpt": {

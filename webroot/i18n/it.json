@@ -779,6 +779,10 @@
       "desc": "Sposta Smart verso Batteria: 300 lo sposta del 30 % della strada restante da ciò che ha appreso a Batteria, 600 del 60 %. Da circa 400 Smart si comporta quasi come Batteria nell’uso normale. Dimezzato durante il lavoro pesante e i giochi.\n\n🔋 Autonomia: 300–400\n⚡ Prestazioni: 0\n✋ Nel dubbio: 0",
       "name": "Inclinazione batteria Smart"
     },
+    "smart_game_hint": {
+      "desc": "When the foreground package is positively identified as a game, Smart enters GAMING at once instead of waiting for a GPU threshold and confirmation streak. Leaving the game still uses the normal dwell and hysteresis. Battery-profile game suppression and thermal limits remain in force.",
+      "name": "I giochi noti entrano subito in modalità gioco"
+    },
     "smart_lab": {
       "desc": "Smart prova da sé altre impostazioni, una alla volta accanto alla migliore finora, e ne tiene una solo se misurata più economica senza più scatti, più tempo al tetto o riscaldamento più rapido. Solo profilo Smart.\n\n🔋 Autonomia: On\n⚡ Prestazioni: On (un’impostazione che peggiora non viene tenuta)\n✋ Nel dubbio: On",
       "descOpt": {

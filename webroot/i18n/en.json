@@ -680,6 +680,10 @@
     "smart_battery_bias": {
       "desc": "Nudges Smart toward Battery: 300 moves it 30 % of the remaining way from what it learned to Battery, 600 moves it 60 %. From about 400 Smart behaves almost like Battery in ordinary use. Halved during heavy work and games.\n\n🔋 Battery life: 300-400\n⚡ Performance: 0\n✋ Not sure: 0"
     },
+    "smart_game_hint": {
+      "desc": "When the foreground package is positively identified as a game, Smart enters GAMING at once instead of waiting for a GPU threshold and confirmation streak. Leaving the game still uses the normal dwell and hysteresis. Battery-profile game suppression and thermal limits remain in force.",
+      "name": "Known Games Enter Game Mode Immediately"
+    },
     "smart_lab": {
       "desc": "Smart tests more settings itself, one at a time next to the best one so far, and keeps a setting only when it measured cheaper without more janky frames, more time at the ceiling or faster warming. Smart profile only.\n\n🔋 Battery life: On\n⚡ Performance: On (a setting that makes things worse is not kept)\n✋ Not sure: On",
       "descOpt": {

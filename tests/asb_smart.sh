@@ -5412,6 +5412,27 @@ rm -f "$BIN" "$SRC"
 exit "$RC"
 )
 
+t_smart_game_hint_contract() (
+# Soc-Freqcap/Kin pkg_agrees: a known foreground game enters GAMING immediately,
+# and the switch is wired through config, native FSM and WebUI.
+set -eu
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+CFG="$ROOT/src/asb_config.h"
+FSM="$ROOT/src/asb_fsm.h"
+GOV="$ROOT/src/asb_governor.c"
+WEB="$ROOT/webroot/index.html"
+CONF="$ROOT/config/governor.conf"
+fail() { echo "FAIL Smart game hint contract: $*" >&2; exit 1; }
+grep -Fq 'smart_game_hint' "$CONF" || fail "shipped config missing key"
+grep -Fq 'c->smart_game_hint              = 1;' "$CFG" || fail "default must be on"
+grep -Fq 'strcmp(k, "smart_game_hint")' "$CFG" || fail "native parser missing key"
+grep -Fq 'g_asb_cfg.smart_game_hint && m->misc.app_hint >= ASB_APP_GAMING' "$FSM" || fail "FSM direct game gate missing"
+grep -Fq 'return ASB_STATE_GAMING;' "$FSM" || fail "direct game gate does not enter GAMING"
+grep -Fq '前台: %s 类型=%d FSM=%s' "$GOV" || fail "foreground log contract missing"
+grep -Fq "key:'smart_game_hint'" "$WEB" || fail "WebUI switch missing"
+echo 'PASS Smart known-game immediate GAMING contract'
+)
+
 t_v65_smart_thermal_cap_contract() (
 # Contract: Smart must lower its ceiling before the vendor thermal owner clamps it, and must
 # never re-raise a vendor cap through the anti-clamp path.

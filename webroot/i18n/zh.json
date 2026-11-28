@@ -779,6 +779,10 @@
       "desc": "把智能配置向省电偏移：300 把它从学到的设置向省电移动剩余距离的 30 %，600 移动 60 %。从约 400 起，智能在日常使用中几乎等同省电。重负载和游戏时减半。\n\n🔋 续航：300–400\n⚡ 性能：0\n✋ 不确定：0",
       "name": "Smart 电池倾向"
     },
+    "smart_game_hint": {
+      "desc": "When the foreground package is positively identified as a game, Smart enters GAMING at once instead of waiting for a GPU threshold and confirmation streak. Leaving the game still uses the normal dwell and hysteresis. Battery-profile game suppression and thermal limits remain in force.",
+      "name": "已知游戏立即进入游戏模式"
+    },
     "smart_lab": {
       "desc": "智能配置自己测试更多设置，每次一个，紧挨目前最佳值，只有测得更省、且没有更多卡顿帧、没有更长时间顶在上限、也没有更快升温时才保留。仅智能配置。\n\n🔋 续航：开启\n⚡ 性能：开启（变差的设置不会保留）\n✋ 不确定：开启",
       "descOpt": {

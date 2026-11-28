@@ -232,6 +232,7 @@ _validate() {
   _gpu_idle_trim="$(_require_num gpu_idle_trim_pct "$_f")"
   _gpu_video_max="$(_require_num gpu_video_max_pct "$_f")"
   _smart_media_guard="$(_require_num smart_media_guard "$_f")"
+  _smart_game_hint="$(_num smart_game_hint "$_f")"
   _thermal_throttle="$(_require_num thermal_throttle_temp "$_f")"
   _bounds_override="$(_require_num device_bounds_override "$_f")"
   # Optional for configs created before the handover card existed; once present it is
@@ -308,6 +309,7 @@ _validate() {
   _between "$_gpu_idle_trim" 0 90 || _die "gpu_idle_trim_pct must be 0..90"
   _between "$_gpu_video_max" 0 100 || _die "gpu_video_max_pct must be 0..100"
   _bool "$_smart_media_guard" || _die "smart_media_guard must be 0 or 1"
+  [ -z "$_smart_game_hint" ] || _bool "$_smart_game_hint" || _die "smart_game_hint must be 0 or 1"
   _between "$_thermal_throttle" 30 110 || _die "thermal_throttle_temp must be 30..110"
   _bool "$_bounds_override" || _die "device_bounds_override must be 0 or 1"
   case "$_radio_policy" in ''|0|1) : ;; *) _die "radio_policy_enable must be 0 or 1" ;; esac

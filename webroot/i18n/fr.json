@@ -779,6 +779,10 @@
       "desc": "Pousse Smart vers Batterie : 300 le déplace de 30 % du chemin restant entre ce qu’il a appris et Batterie, 600 de 60 %. À partir d’environ 400, Smart se comporte presque comme Batterie en usage courant. Réduit de moitié pendant le travail lourd et les jeux.\n\n🔋 Autonomie : 300–400\n⚡ Performances : 0\n✋ Dans le doute : 0",
       "name": "Inclinaison batterie Smart"
     },
+    "smart_game_hint": {
+      "desc": "When the foreground package is positively identified as a game, Smart enters GAMING at once instead of waiting for a GPU threshold and confirmation streak. Leaving the game still uses the normal dwell and hysteresis. Battery-profile game suppression and thermal limits remain in force.",
+      "name": "Les jeux connus passent immédiatement en mode jeu"
+    },
     "smart_lab": {
       "desc": "Smart teste lui-même d’autres réglages, un à la fois à côté du meilleur jusqu’ici, et ne garde un réglage que s’il a été mesuré moins coûteux sans plus d’images saccadées, plus de temps au plafond ni chauffe plus rapide. Profil Smart uniquement.\n\n🔋 Autonomie : On\n⚡ Performances : On (un réglage qui dégrade n’est pas gardé)\n✋ Dans le doute : On",
       "descOpt": {

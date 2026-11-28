@@ -1536,6 +1536,14 @@ static asb_state_t fsm_desired_base(const asb_metrics_t *m) {
     if (!m->misc.screen_on) { g_screen_on_since = 0; return ASB_STATE_DEEP_IDLE; }
     if (g_screen_on_since == 0) g_screen_on_since = time(NULL);
 
+    /* Soc-Freqcap/Kin pkg_agrees: a positively identified foreground game is
+       already the strongest stable signal we have. Enter GAMING immediately
+       instead of waiting for a GPU threshold and confirmation streak; thermal
+       and battery policy still apply through alpha/caps downstream. */
+    if (g_asb_cfg.smart_game_hint && m->misc.app_hint >= ASB_APP_GAMING &&
+        !(g_asb_cfg.bat_suppress_gaming && fsm_profile_is_battery))
+        return ASB_STATE_GAMING;
+
     int ma_valid = (m->bat.current_ma > 0 && !m->bat.charging);
 
     /* A known game counts as gaming, whatever the GPU is doing.

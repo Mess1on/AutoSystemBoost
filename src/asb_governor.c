@@ -11078,6 +11078,23 @@ int main(int argc, char **argv) {
                 }
             }
             int changed = fsm_update(&fsm, &metrics);
+            /* Soc-Freqcap/Kin 前台日志契约：包名变化、FSM 切换或亮屏 60s 心跳。
+               ASB 的类型码使用 Smart app_hint（0 idle/1 light/2 medium/3 heavy/4 gaming），
+               不伪造 PackageManager category。 */
+            if (metrics.misc.screen_on && g_pkg_detect_ok && g_smart_rt.app_pkg_cached[0]) {
+                static uint64_t _fg_hash = 0;
+                static int _fg_state = -1;
+                static long long _fg_log_ms = 0;
+                const long long _fg_now = asb_clock_ms(CLOCK_BOOTTIME);
+                if (_fg_hash != g_smart_rt.app_hash || _fg_state != (int)fsm.state ||
+                    _fg_log_ms == 0 || _fg_now - _fg_log_ms >= 60000) {
+                    asb_log("前台: %s 类型=%d FSM=%s", g_smart_rt.app_pkg_cached,
+                            g_smart_rt.app_hint, asb_state_names[fsm.state]);
+                    _fg_hash = g_smart_rt.app_hash;
+                    _fg_state = fsm.state;
+                    _fg_log_ms = _fg_now;
+                }
+            }
             g_touch_kick = 0;   /* answered (fix117) */
             g_lock_key_kick = 0;   /* answered (fix220) */
             /* fix184: Smart records - one tick of measuring, the knobs read back below. */

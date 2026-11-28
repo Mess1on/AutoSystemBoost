@@ -779,6 +779,10 @@
       "desc": "Schiebt Smart in Richtung Akku: 300 rückt es 30 % des restlichen Wegs vom Gelernten zu Akku, 600 rückt es 60 %. Ab etwa 400 verhält sich Smart im Alltag fast wie Akku. Bei schwerer Arbeit und Spielen halbiert.\n\n🔋 Akkulaufzeit: 300–400\n⚡ Leistung: 0\n✋ Unsicher: 0",
       "name": "Smart-Akkuneigung"
     },
+    "smart_game_hint": {
+      "desc": "When the foreground package is positively identified as a game, Smart enters GAMING at once instead of waiting for a GPU threshold and confirmation streak. Leaving the game still uses the normal dwell and hysteresis. Battery-profile game suppression and thermal limits remain in force.",
+      "name": "Bekannte Spiele starten sofort den Spielmodus"
+    },
     "smart_lab": {
       "desc": "Smart testet selbst weitere Einstellungen, eine nach der anderen neben der bisher besten, und behält eine nur, wenn sie günstiger gemessen wurde – ohne mehr Ruckler, mehr Zeit an der Obergrenze oder schnellere Erwärmung. Nur Profil Smart.\n\n🔋 Akkulaufzeit: Ein\n⚡ Leistung: Ein (eine verschlechternde Einstellung wird nicht behalten)\n✋ Unsicher: Ein",
       "descOpt": {

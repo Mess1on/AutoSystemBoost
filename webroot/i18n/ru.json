@@ -779,6 +779,10 @@
       "desc": "Сдвигает «Смарт» к «Экономии»: 300 — на 30 % оставшегося пути от выученного к «Экономии», 600 — на 60 %. Примерно с 400 «Смарт» в обычном использовании ведёт себя почти как «Экономия». В тяжёлой работе и играх сдвиг вдвое меньше.\n\n🔋 Автономность: 300–400\n⚡ Производительность: 0\n✋ Не уверены: 0",
       "name": "Уклон Smart в автономность"
     },
+    "smart_game_hint": {
+      "desc": "When the foreground package is positively identified as a game, Smart enters GAMING at once instead of waiting for a GPU threshold and confirmation streak. Leaving the game still uses the normal dwell and hysteresis. Battery-profile game suppression and thermal limits remain in force.",
+      "name": "Известные игры сразу переходят в игровой режим"
+    },
     "smart_lab": {
       "desc": "«Смарт» сам пробует больше настроек — по одной, рядом с лучшей на сегодня — и оставляет настройку, только если она измерена дешевле без лишних рывков, без большего времени у потолка и без более быстрого нагрева. Только профиль «Смарт».\n\n🔋 Автономность: Вкл\n⚡ Производительность: Вкл (ухудшающая настройка не сохраняется)\n✋ Не уверены: Вкл",
       "descOpt": {

@@ -779,6 +779,10 @@
       "desc": "Empuja Smart hacia Batería: 300 lo mueve un 30 % del camino que queda entre lo aprendido y Batería, 600 un 60 %. Desde unos 400, Smart se comporta casi como Batería en el uso normal. Se reduce a la mitad con trabajo pesado y juegos.\n\n🔋 Autonomía: 300–400\n⚡ Rendimiento: 0\n✋ Si dudas: 0",
       "name": "Sesgo de batería Smart"
     },
+    "smart_game_hint": {
+      "desc": "When the foreground package is positively identified as a game, Smart enters GAMING at once instead of waiting for a GPU threshold and confirmation streak. Leaving the game still uses the normal dwell and hysteresis. Battery-profile game suppression and thermal limits remain in force.",
+      "name": "Los juegos conocidos entran de inmediato en modo juego"
+    },
     "smart_lab": {
       "desc": "Smart prueba por sí mismo más ajustes, uno a la vez junto al mejor hasta ahora, y solo conserva uno cuando se midió más barato sin más tirones, más tiempo en el techo ni calentamiento más rápido. Solo perfil Smart.\n\n🔋 Autonomía: Sí\n⚡ Rendimiento: Sí (un ajuste que empeora no se conserva)\n✋ Si dudas: Sí",
       "descOpt": {

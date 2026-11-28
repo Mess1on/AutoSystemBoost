@@ -779,6 +779,10 @@
       "desc": "يدفع الوضع الذكي نحو البطارية: 300 تنقله 30 % من المسافة المتبقية بين ما تعلّمه والبطارية، و600 تنقله 60 %. من نحو 400 يتصرف الذكي تقريبًا مثل البطارية في الاستخدام العادي. يُخفَّض إلى النصف أثناء العمل الثقيل والألعاب.\n\n🔋 عمر البطارية: 300–400\n⚡ الأداء: 0\n✋ إن لم تكن متأكدًا: 0",
       "name": "ميل بطارية Smart"
     },
+    "smart_game_hint": {
+      "desc": "When the foreground package is positively identified as a game, Smart enters GAMING at once instead of waiting for a GPU threshold and confirmation streak. Leaving the game still uses the normal dwell and hysteresis. Battery-profile game suppression and thermal limits remain in force.",
+      "name": "الألعاب المعروفة تدخل وضع الألعاب فورًا"
+    },
     "smart_lab": {
       "desc": "يختبر الوضع الذكي بنفسه إعدادات أكثر، واحدًا تلو الآخر بجوار الأفضل حتى الآن، ولا يحتفظ بإعداد إلا إذا قيس أرخص دون إطارات متقطعة أكثر أو وقت أطول عند السقف أو تسخين أسرع. للوضع الذكي فقط.\n\n🔋 عمر البطارية: تشغيل\n⚡ الأداء: تشغيل (الإعداد الذي يسوّئ الأمور لا يُحتفظ به)\n✋ إن لم تكن متأكدًا: تشغيل",
       "descOpt": {
